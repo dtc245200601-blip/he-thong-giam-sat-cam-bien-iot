@@ -1,0 +1,18 @@
+﻿CREATE TABLE IF NOT EXISTS sensors (
+    id VARCHAR(50) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    threshold DOUBLE PRECISION NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS readings (
+    id SERIAL PRIMARY KEY,
+    sensor_id VARCHAR(50) REFERENCES sensors(id) ON DELETE CASCADE,
+    value DOUBLE PRECISION NOT NULL,
+    threshold DOUBLE PRECISION NOT NULL,
+    is_alert BOOLEAN NOT NULL DEFAULT FALSE,
+    measured_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_readings_sensor_time ON readings(sensor_id, measured_at DESC);
