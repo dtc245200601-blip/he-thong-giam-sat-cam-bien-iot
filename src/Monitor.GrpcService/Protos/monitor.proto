@@ -1,0 +1,22 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "IoT.Monitor.Grpc";
+
+package iot.monitor;
+
+service SensorMonitor {
+  rpc ProcessReading (ReadingRequest) returns (ReadingReply);
+}
+
+message ReadingRequest {
+  string sensor_id = 1;
+  double value = 2;
+  string measured_at = 3;
+}
+
+message ReadingReply {
+  int32 reading_id = 1;
+  bool is_alert = 2;
+  double threshold = 3;
+  string status_message = 4;
+}

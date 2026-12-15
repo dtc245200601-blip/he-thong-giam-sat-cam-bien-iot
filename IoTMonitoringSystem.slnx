@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Monitor.GrpcService/Monitor.GrpcService.csproj" />
+    <Project Path="src/Sensor.Api/Sensor.Api.csproj" />
+  </Folder>
+</Solution>
