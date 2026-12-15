@@ -15,7 +15,7 @@ public sealed class SensorMonitorService(NpgsqlDataSource db) : SensorMonitor.Se
         await using var sensorReader = await sensorCmd.ExecuteReaderAsync(context.CancellationToken);
         if (!await sensorReader.ReadAsync(context.CancellationToken))
         {
-            throw new RpcException(new Status(StatusCode.NotFound, $Không tìm thấy cảm biến {request.SensorId}));
+            throw new RpcException(new Status(StatusCode.NotFound, $"Không tìm thấy cảm biến {request.SensorId}"));
         }
 
         var sensorName = sensorReader.GetString(0);
@@ -40,7 +40,7 @@ public sealed class SensorMonitorService(NpgsqlDataSource db) : SensorMonitor.Se
         var readingId = (int)(await insertCmd.ExecuteScalarAsync(context.CancellationToken) ?? 0);
 
         var statusMsg = isAlert
-            ? $CẢNH BÁO: {sensorName} ({request.SensorId}) vượt ngưỡng ({request.Value} > {threshold})
+            ? $"CẢNH BÁO: {sensorName} ({request.SensorId}) vượt ngưỡng ({request.Value} > {threshold})"
             : "Bình thường";
 
         return new ReadingReply

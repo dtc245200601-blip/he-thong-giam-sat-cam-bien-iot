@@ -31,7 +31,7 @@ app.MapPost("/sensors", async (CreateSensorDto dto, NpgsqlDataSource db) =>
 
     await using var reader = await cmd.ExecuteReaderAsync();
     await reader.ReadAsync();
-    return Results.Created($/sensors/{dto.Id}, new
+    return Results.Created($"/sensors/{dto.Id}", new
     {
         id = reader.GetString(0),
         name = reader.GetString(1),
